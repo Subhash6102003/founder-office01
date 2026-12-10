@@ -8,8 +8,8 @@
 
 ```text
 Level 1 [LIVE]       01-community-engine      ──▶  Gathering People (₹0 CAC Cold-Start Engine)
-Level 2 [NEXT]       02-supply-seeding        ──▶  Marketplace Supply Onboarding & Unit Economics
-Level 3 [PLANNED]    03-startup-gtm-audit     ──▶  Scroll-Driven Target Startup GTM Audit + Fix
+Level 2 [LIVE]       02-supply-seeding        ──▶  Marketplace Supply Onboarding & Unit Economics
+Level 3 [NEXT]       03-startup-gtm-audit     ──▶  Scroll-Driven Target Startup GTM Audit + Fix
 Level 4 [PLANNED]    04-outbound-engine       ──▶  Automated B2B Outbound & Enrichment Pipeline
 Level 5 [PLANNED]    05-founder-os            ──▶  Founder's Command Center (KPIs, Hiring, Memos)
 ```
