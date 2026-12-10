@@ -83,29 +83,63 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917]">
-      <header className="sticky top-0 z-40 border-b border-[#E7E0D5] bg-[#FAF7F2]/90 backdrop-blur-md">
-        <nav className="mx-auto flex h-15 max-w-6xl items-center justify-between px-6">
-          <a href="#" className="flex items-center gap-2.5">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#C2410C]/30 bg-[#FFFFFF] font-mono text-xs font-bold text-[#C2410C] shadow-xs">
-              SP
+      {/* Editorial Two-Tier Masthead Navbar */}
+      <header className="sticky top-0 z-40 border-b border-[#D6CEC0] bg-[#FAF7F2]/92 backdrop-blur-md">
+        {/* Top Dispatch Strip */}
+        <div className="hidden border-b border-[#E7E0D5] bg-[#F3EDE2]/75 sm:block">
+          <div className="mx-auto flex h-7 max-w-6xl items-center justify-between px-6 font-mono text-[10px] tracking-wider text-[#57534E]">
+            <span>EDITION NO. 02 · MARKETPLACE SUPPLY & CRM STUDIO</span>
+            <span className="flex items-center gap-3 tabular-nums">
+              <span className="inline-flex items-center gap-1.5 text-[#15803D]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#15803D]" />
+                {selectedCity.activeSupply} ACTIVE IN {selectedCity.label.toUpperCase()}
+              </span>
+              <span className="text-[#D6CEC0]">|</span>
+              <span>{selectedCity.utilization}% UTILIZATION</span>
             </span>
-            <span className="font-editorial text-xl tracking-tight text-[#1C1917]">SupplyPulse</span>
-            <span className="hidden rounded-md border border-[#E7E0D5] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[10px] text-[#78716C] sm:inline">
-              EDITORIAL CRM
+          </div>
+        </div>
+
+        {/* Main Masthead Row */}
+        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <a href="#" className="group flex items-baseline gap-2">
+            <span className="font-editorial text-2xl font-semibold tracking-tight text-[#1C1917]">
+              Supply<span className="italic text-[#C2410C]">Pulse</span>
+            </span>
+            <span className="hidden font-mono text-[10px] uppercase tracking-widest text-[#78716C] md:inline">
+              / Field Ops
             </span>
           </a>
 
-          <div className="flex items-center gap-6 text-xs font-medium text-[#57534E]">
-            <a href="#economics" className="snappy-transition hidden hover:text-[#1C1917] sm:inline">
-              Unit Economics
+          {/* Tactile Chapter Rail */}
+          <div className="hidden items-center gap-1 rounded-xl border border-[#E7E0D5] bg-[#FFFFFF] p-1 shadow-2xs md:flex">
+            <a
+              href="#economics"
+              className="snappy-transition rounded-lg px-3 py-1.5 text-xs font-medium text-[#57534E] hover:bg-[#FAF7F2] hover:text-[#1C1917]"
+            >
+              <span className="mr-1.5 font-mono text-[10px] text-[#C2410C]">01</span>
+              Telemetry & Payback
             </a>
-            <a href="#pipeline" className="snappy-transition hidden hover:text-[#1C1917] sm:inline">
+            <a
+              href="#pipeline"
+              className="snappy-transition rounded-lg px-3 py-1.5 text-xs font-medium text-[#57534E] hover:bg-[#FAF7F2] hover:text-[#1C1917]"
+            >
+              <span className="mr-1.5 font-mono text-[10px] text-[#C2410C]">02</span>
               Onboarding & CRM
+            </a>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href="#pipeline"
+              className="snappy-transition hidden rounded-xl border border-[#E7E0D5] bg-[#FFFFFF] px-3 py-2 text-xs font-medium text-[#1C1917] hover:border-[#D6CEC0] hover:bg-[#F3EDE2] sm:inline-flex"
+            >
+              CRM Ledger ({providers.length})
             </a>
             <button
               type="button"
               onClick={() => setIsOnboardOpen(true)}
-              className="snappy-transition inline-flex items-center gap-1.5 rounded-xl bg-[#1C1917] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#C2410C]"
+              className="tactile-btn snappy-transition inline-flex items-center gap-1.5 rounded-xl border border-[#1C1917] bg-[#C2410C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#9A3412]"
             >
               Onboard Supplier
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -188,7 +222,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsOnboardOpen(true)}
-                  className="snappy-transition mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#9A3412]"
+                  className="tactile-btn snappy-transition mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[#1C1917] bg-[#C2410C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#9A3412]"
                 >
                   <UserPlus className="h-4 w-4" />
                   Onboard New Supplier
@@ -209,7 +243,7 @@ export default function App() {
         />
       </main>
 
-      <Footer />
+      <Footer selectedCity={selectedCity} onOpenOnboard={() => setIsOnboardOpen(true)} />
 
       <OnboardModal
         isOpen={isOnboardOpen}

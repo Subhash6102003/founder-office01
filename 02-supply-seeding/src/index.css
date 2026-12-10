@@ -15,18 +15,19 @@
   }
 
   html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: smooth;
     background-color: var(--surface-paper);
     color: var(--ink-primary);
   }
 
   .font-editorial {
-    font-family: 'Instrument Serif', Georgia, serif;
+    font-family: 'Newsreader', Georgia, serif;
+    font-optical-sizing: auto;
   }
 
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   }
 }
 
@@ -45,6 +46,15 @@
 .tactile-card:hover {
   border-color: #D6CEC0;
   box-shadow: 0 2px 4px rgba(28, 25, 23, 0.05), 0 12px 24px -10px rgba(28, 25, 23, 0.11);
+}
+
+.tactile-btn {
+  box-shadow: 0 2px 0 #1C1917;
+}
+
+.tactile-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1C1917;
 }
 
 /* Tactile Warm Slider */
