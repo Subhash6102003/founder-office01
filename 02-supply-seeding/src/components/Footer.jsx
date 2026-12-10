@@ -1,40 +1,40 @@
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#070709]">
+    <footer className="border-t border-[#E7E0D5] bg-[#F3EDE2]">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-12">
           <div className="col-span-2 md:col-span-5">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-amber-500/40 bg-amber-500/15 font-mono text-xs font-bold text-amber-400">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#C2410C]/30 bg-[#FFFFFF] font-mono text-xs font-bold text-[#C2410C] shadow-xs">
                 SP
               </span>
-              <span className="text-sm font-semibold tracking-tight text-white">SupplyPulse</span>
+              <span className="font-editorial text-xl tracking-tight text-[#1C1917]">SupplyPulse</span>
             </div>
-            <p className="mt-3 max-w-xs text-xs leading-relaxed text-zinc-400">
-              Proof-of-work Project 02 for Marketplace & Quick-Commerce Founder’s Office Ops.
-              Built to cut Day-7 onboarding drop-offs and prove CAC payback discipline.
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#57534E]">
+              Warm Editorial + Tactile Studio edition. Complete end-to-end marketplace supply
+              onboarding, KYC verification, unit-economics modeling, and provider CRM.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111114] px-3 py-1 text-[11px] text-zinc-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-              3 Micro-Cities · 74% W8 Retention Active
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E7E0D5] bg-[#FFFFFF] px-3 py-1 text-[11px] font-medium text-[#1C1917]">
+              <span className="h-2 w-2 rounded-full bg-[#15803D]" />
+              3 Micro-Cities · CRM & Onboarding Active
             </div>
           </div>
 
           <div className="col-span-1 md:col-span-2">
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Models</h4>
-            <ul className="mt-3 space-y-2 text-xs text-zinc-400">
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#78716C]">Models</h4>
+            <ul className="mt-3 space-y-2 text-xs text-[#57534E]">
               <li>
-                <a href="#economics" className="snappy-transition hover:text-white">
+                <a href="#economics" className="snappy-transition hover:text-[#1C1917]">
                   Drop-Off Telemetry
                 </a>
               </li>
               <li>
-                <a href="#economics" className="snappy-transition hover:text-white">
+                <a href="#economics" className="snappy-transition hover:text-[#1C1917]">
                   Cohort Retention
                 </a>
               </li>
               <li>
-                <a href="#economics" className="snappy-transition hover:text-white">
+                <a href="#economics" className="snappy-transition hover:text-[#1C1917]">
                   Payback Simulator
                 </a>
               </li>
@@ -42,36 +42,36 @@ export default function Footer() {
           </div>
 
           <div className="col-span-1 md:col-span-2">
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Ops</h4>
-            <ul className="mt-3 space-y-2 text-xs text-zinc-400">
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#78716C]">CRM Ops</h4>
+            <ul className="mt-3 space-y-2 text-xs text-[#57534E]">
               <li>
-                <a href="#pipeline" className="snappy-transition hover:text-white">
+                <a href="#pipeline" className="snappy-transition hover:text-[#1C1917]">
                   7-Day Pipeline
                 </a>
               </li>
-              <li>WhatsApp KYC Bot</li>
-              <li>48h Shadow Shifts</li>
+              <li>KYC OCR Checklist</li>
+              <li>WhatsApp Nudge Log</li>
             </ul>
           </div>
 
           <div className="col-span-2 md:col-span-3">
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-              Deploy Stack
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
+              Studio Stack
             </h4>
-            <ul className="mt-3 space-y-2 font-mono text-[11px] text-zinc-400">
+            <ul className="mt-3 space-y-2 font-mono text-[11px] text-[#57534E]">
+              <li>Type: Instrument Serif + Inter</li>
+              <li>Surface: Warm Paper #FAF7F2</li>
               <li>Host: Cloudflare Pages (Free)</li>
-              <li>Charts: Recharts SVG + Tabular</li>
-              <li>Motion: 180ms cubic-bezier</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-8">
+        <div className="mt-14 border-t border-[#E7E0D5] pt-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <span className="select-none font-mono text-4xl font-bold tracking-tighter text-white/10 sm:text-6xl">
-              SUPPLYPULSE
+            <span className="font-editorial select-none text-5xl tracking-tight text-[#1C1917]/15 sm:text-7xl">
+              SupplyPulse
             </span>
-            <p className="font-mono text-[11px] text-zinc-500">
+            <p className="font-mono text-[11px] text-[#78716C]">
               Founder’s Office Portfolio · Project 02 / 05
             </p>
           </div>

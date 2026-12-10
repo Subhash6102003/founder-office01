@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Subtle geometric line-grid & cursor-glow canvas inspired by scrollshaders.com.
+ * Tactile warm-paper dot matrix canvas that subtly responds to cursor proximity.
  * Auto-pauses when offscreen or tab is hidden.
  */
 export default function MeshCanvas() {
@@ -50,11 +50,11 @@ export default function MeshCanvas() {
     observer.observe(canvas);
 
     let tick = 0;
-    const cell = 36;
+    const cell = 32;
 
     const render = () => {
       if (isVisible && document.visibilityState === 'visible') {
-        tick += 0.014;
+        tick += 0.012;
         ctx.clearRect(0, 0, width, height);
 
         const cols = Math.ceil(width / cell) + 1;
@@ -67,14 +67,16 @@ export default function MeshCanvas() {
             const dx = x - mouse.x;
             const dy = y - mouse.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            const boost = Math.max(0, 1 - dist / 180);
-            const pulse = Math.sin(c * 0.3 + tick) * Math.cos(r * 0.3 + tick) * 0.5 + 0.5;
+            const boost = Math.max(0, 1 - dist / 160);
+            const pulse = Math.sin(c * 0.28 + tick) * Math.cos(r * 0.28 + tick) * 0.5 + 0.5;
 
             ctx.fillStyle =
               boost > 0.1
-                ? `rgba(245, 158, 11, ${(0.12 + boost * 0.48).toFixed(3)})`
-                : `rgba(255, 255, 255, ${(0.05 + pulse * 0.04).toFixed(3)})`;
-            ctx.fillRect(x - 1, y - 1, 2 + boost * 2, 2 + boost * 2);
+                ? `rgba(194, 65, 12, ${(0.18 + boost * 0.45).toFixed(3)})`
+                : `rgba(28, 25, 23, ${(0.07 + pulse * 0.04).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, 1 + boost * 1.4, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
       }

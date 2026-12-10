@@ -4,6 +4,7 @@ import MeshCanvas from './components/MeshCanvas';
 import UnitEconomicsSection from './components/UnitEconomicsSection';
 import OnboardingPipeline from './components/OnboardingPipeline';
 import OnboardModal from './components/OnboardModal';
+import ProviderCrmDrawer from './components/ProviderCrmDrawer';
 import Footer from './components/Footer';
 import { CITIES, INITIAL_PROVIDERS, ONBOARDING_STAGES } from './data/supplyData';
 
@@ -11,10 +12,16 @@ export default function App() {
   const [selectedCityId, setSelectedCityId] = useState('all');
   const [providers, setProviders] = useState(INITIAL_PROVIDERS);
   const [isOnboardOpen, setIsOnboardOpen] = useState(false);
+  const [selectedProviderId, setSelectedProviderId] = useState(null);
 
   const selectedCity = useMemo(
     () => CITIES.find((c) => c.id === selectedCityId) || CITIES[0],
     [selectedCityId]
+  );
+
+  const selectedProvider = useMemo(
+    () => providers.find((p) => p.id === selectedProviderId) || null,
+    [providers, selectedProviderId]
   );
 
   const handleAdvanceStage = (id) => {
@@ -28,6 +35,42 @@ export default function App() {
           ...p,
           stage: nextStage,
           jobsWeek: nextStage === 'Active' ? 10 : p.jobsWeek,
+          weeklyEarnings: nextStage === 'Active' ? 4990 : p.weeklyEarnings,
+          notes: [
+            {
+              time: 'Just now',
+              type: 'Stage',
+              text: `Promoted from ${p.stage} → ${nextStage}.`,
+            },
+            ...(p.notes || []),
+          ],
+        };
+      })
+    );
+  };
+
+  const handleToggleDoc = (id, docKey) => {
+    setProviders((prev) =>
+      prev.map((p) => {
+        if (p.id !== id) return p;
+        return {
+          ...p,
+          kycDocs: {
+            ...(p.kycDocs || {}),
+            [docKey]: !p.kycDocs?.[docKey],
+          },
+        };
+      })
+    );
+  };
+
+  const handleAddNote = (id, note) => {
+    setProviders((prev) =>
+      prev.map((p) => {
+        if (p.id !== id) return p;
+        return {
+          ...p,
+          notes: [note, ...(p.notes || [])],
         };
       })
     );
@@ -35,33 +78,34 @@ export default function App() {
 
   const handleAddProvider = (newProvider) => {
     setProviders((prev) => [newProvider, ...prev]);
+    setSelectedProviderId(newProvider.id);
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#fafafa]">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-md">
-        <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917]">
+      <header className="sticky top-0 z-40 border-b border-[#E7E0D5] bg-[#FAF7F2]/90 backdrop-blur-md">
+        <nav className="mx-auto flex h-15 max-w-6xl items-center justify-between px-6">
           <a href="#" className="flex items-center gap-2.5">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-amber-500/40 bg-amber-500/15 font-mono text-xs font-bold text-amber-400">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#C2410C]/30 bg-[#FFFFFF] font-mono text-xs font-bold text-[#C2410C] shadow-xs">
               SP
             </span>
-            <span className="text-sm font-semibold tracking-tight text-white">SupplyPulse</span>
-            <span className="hidden rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 sm:inline">
-              FO-OPS-02
+            <span className="font-editorial text-xl tracking-tight text-[#1C1917]">SupplyPulse</span>
+            <span className="hidden rounded-md border border-[#E7E0D5] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[10px] text-[#78716C] sm:inline">
+              EDITORIAL CRM
             </span>
           </a>
 
-          <div className="flex items-center gap-6 text-xs text-zinc-400">
-            <a href="#economics" className="snappy-transition hidden hover:text-white sm:inline">
+          <div className="flex items-center gap-6 text-xs font-medium text-[#57534E]">
+            <a href="#economics" className="snappy-transition hidden hover:text-[#1C1917] sm:inline">
               Unit Economics
             </a>
-            <a href="#pipeline" className="snappy-transition hidden hover:text-white sm:inline">
-              7-Day Pipeline
+            <a href="#pipeline" className="snappy-transition hidden hover:text-[#1C1917] sm:inline">
+              Onboarding & CRM
             </a>
             <button
               type="button"
               onClick={() => setIsOnboardOpen(true)}
-              className="snappy-transition inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-medium text-zinc-950 hover:bg-zinc-200"
+              className="snappy-transition inline-flex items-center gap-1.5 rounded-xl bg-[#1C1917] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#C2410C]"
             >
               Onboard Supplier
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -71,27 +115,27 @@ export default function App() {
       </header>
 
       <main>
-        <section className="relative overflow-hidden border-b border-white/10">
+        <section className="relative overflow-hidden border-b border-[#E7E0D5] bg-[#FAF7F2]">
           <MeshCanvas />
           <div className="relative mx-auto max-w-6xl px-6 py-20 md:py-24">
             <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
               <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111114]/90 px-3 py-1 text-xs text-zinc-300">
-                  <Layers className="h-3.5 w-3.5 text-amber-400" />
-                  <span>Marketplace Supply-Seeding & Unit Economics Hub</span>
+                <div className="tactile-card inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-[#57534E]">
+                  <Layers className="h-3.5 w-3.5 text-[#C2410C]" />
+                  <span>Marketplace Supply-Seeding · End-to-End Onboarding & CRM</span>
                 </div>
 
-                <h1 className="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+                <h1 className="font-editorial mt-5 text-5xl leading-[1.04] tracking-tight text-[#1C1917] sm:text-6xl">
                   342 Active Providers.
                   <br />
-                  <span className="text-zinc-400">2.9-Week CAC Payback.</span>
+                  <span className="italic text-[#78716C]">2.9-Week CAC Payback.</span>
                 </h1>
 
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-                  A 7-day supply activation & unit-economics command hub built for{' '}
-                  <strong className="font-medium text-zinc-200">hyperlocal marketplaces</strong> and{' '}
-                  <strong className="font-medium text-zinc-200">quick-commerce ops</strong>—eliminating
-                  KYC drop-offs and modeling contribution margin before scaling city budgets.
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+                  A tactile studio workbench for{' '}
+                  <strong className="font-semibold text-[#1C1917]">hyperlocal marketplaces</strong>—connecting
+                  7-day field intake, WhatsApp KYC verification, unit-economics modeling, and live
+                  provider CRM in one calm editorial canvas.
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-2">
@@ -102,10 +146,10 @@ export default function App() {
                         key={city.id}
                         type="button"
                         onClick={() => setSelectedCityId(city.id)}
-                        className={`snappy-transition rounded-lg border px-3 py-1.5 text-xs ${
+                        className={`snappy-transition rounded-xl border px-3.5 py-1.5 text-xs font-medium ${
                           active
-                            ? 'border-amber-500/50 bg-amber-500/15 font-medium text-amber-300'
-                            : 'border-white/10 bg-[#111114]/80 text-zinc-400 hover:border-white/25 hover:text-zinc-200'
+                            ? 'border-[#C2410C] bg-[#C2410C] text-white shadow-xs'
+                            : 'border-[#E7E0D5] bg-[#FFFFFF] text-[#57534E] hover:border-[#D6CEC0] hover:text-[#1C1917]'
                         }`}
                       >
                         {city.label}
@@ -115,25 +159,27 @@ export default function App() {
                 </div>
               </div>
 
-              <aside className="rounded-2xl border border-white/15 bg-[#111114]/95 p-5 shadow-2xl backdrop-blur-md lg:col-span-4">
+              <aside className="tactile-card rounded-2xl p-6 lg:col-span-4">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-zinc-400">{selectedCity.label.toUpperCase()}</span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-amber-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                  <span className="font-mono font-medium text-[#78716C]">
+                    {selectedCity.label.toUpperCase()}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono font-medium text-[#15803D]">
+                    <span className="h-2 w-2 rounded-full bg-[#15803D]" />
                     {selectedCity.utilization}% Utilized
                   </span>
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-3 border-y border-white/10 py-4">
+                <div className="mt-4 grid grid-cols-2 gap-3 border-y border-[#E7E0D5] py-4">
                   <div>
-                    <p className="text-[11px] text-zinc-500">Active Supply</p>
-                    <p className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-white">
+                    <p className="text-[11px] text-[#78716C]">Active Supply</p>
+                    <p className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-[#1C1917]">
                       {selectedCity.activeSupply}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-zinc-500">Target Cap</p>
-                    <p className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-amber-400">
+                    <p className="text-[11px] text-[#78716C]">Target Cap</p>
+                    <p className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-[#C2410C]">
                       {selectedCity.targetSupply}
                     </p>
                   </div>
@@ -142,7 +188,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsOnboardOpen(true)}
-                  className="snappy-transition mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 py-2.5 text-xs font-semibold text-zinc-950 hover:bg-amber-400"
+                  className="snappy-transition mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#9A3412]"
                 >
                   <UserPlus className="h-4 w-4" />
                   Onboard New Supplier
@@ -159,6 +205,7 @@ export default function App() {
           selectedCityId={selectedCityId}
           onAdvanceStage={handleAdvanceStage}
           onOpenOnboard={() => setIsOnboardOpen(true)}
+          onSelectProvider={(id) => setSelectedProviderId(id)}
         />
       </main>
 
@@ -168,6 +215,14 @@ export default function App() {
         isOpen={isOnboardOpen}
         onClose={() => setIsOnboardOpen(false)}
         onAddProvider={handleAddProvider}
+      />
+
+      <ProviderCrmDrawer
+        provider={selectedProvider}
+        onClose={() => setSelectedProviderId(null)}
+        onToggleDoc={handleToggleDoc}
+        onAdvanceStage={handleAdvanceStage}
+        onAddNote={handleAddNote}
       />
     </div>
   );

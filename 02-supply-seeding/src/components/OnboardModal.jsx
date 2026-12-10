@@ -4,6 +4,8 @@ import { CHANNEL_UNIT_ECONOMICS, CITIES } from '../data/supplyData';
 
 export default function OnboardModal({ isOpen, onClose, onAddProvider }) {
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [zone, setZone] = useState('');
   const [category, setCategory] = useState('Express Housekeeping');
   const [city, setCity] = useState('bengaluru');
   const [channel, setChannel] = useState(CHANNEL_UNIT_ECONOMICS[0].channel);
@@ -17,31 +19,45 @@ export default function OnboardModal({ isOpen, onClose, onAddProvider }) {
     onAddProvider({
       id: `SP-${Math.floor(408 + Math.random() * 590)}`,
       name: name.trim(),
+      phone: phone.trim() || '+91 98000 12345',
       category,
       city,
+      zone: zone.trim() || 'Central Zone',
       channel,
       stage: 'Applied',
       jobsWeek: 0,
+      weeklyEarnings: 0,
       slaScore: 95,
+      kitStatus: 'Not Assigned',
+      kycDocs: { aadhaar: true, pan: false, bankUpi: false, policeVerify: false },
+      notes: [
+        {
+          time: 'Just now',
+          type: 'System',
+          text: `Onboarded via ${channel}. Automated WhatsApp KYC link dispatched.`,
+        },
+      ],
     });
     setName('');
+    setPhone('');
+    setZone('');
     onClose();
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/40 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="onboard-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#111114] p-6 shadow-2xl">
+      <div className="tactile-card w-full max-w-md rounded-2xl p-6">
         <div className="flex items-start justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-amber-400">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#C2410C]">
               7-Day Supply Intake
             </p>
-            <h3 id="onboard-modal-title" className="mt-1 text-lg font-semibold text-white">
+            <h3 id="onboard-modal-title" className="font-editorial mt-1 text-2xl text-[#1C1917]">
               Onboard New Supplier
             </h3>
           </div>
@@ -49,7 +65,7 @@ export default function OnboardModal({ isOpen, onClose, onAddProvider }) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="snappy-transition rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+            className="snappy-transition rounded-lg p-1.5 text-[#78716C] hover:bg-[#F3EDE2] hover:text-[#1C1917]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -57,24 +73,47 @@ export default function OnboardModal({ isOpen, onClose, onAddProvider }) {
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-3.5 text-xs">
           <div>
-            <label className="mb-1 block text-zinc-400">Provider Full Name *</label>
+            <label className="mb-1 block font-medium text-[#57534E]">Provider Full Name *</label>
             <input
               required
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Manoj Patil"
-              className="w-full rounded-lg border border-white/10 bg-[#09090b] px-3 py-2 text-white placeholder:text-zinc-600 focus:border-amber-500/60 focus:outline-none"
+              className="w-full rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] px-3 py-2 text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#C2410C] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-zinc-400">Category</label>
+              <label className="mb-1 block font-medium text-[#57534E]">WhatsApp Phone</label>
+              <input
+                type="text"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91 98450 00000"
+                className="w-full rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] px-3 py-2 text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#C2410C] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block font-medium text-[#57534E]">Micro-Zone / Pin</label>
+              <input
+                type="text"
+                value={zone}
+                onChange={(e) => setZone(e.target.value)}
+                placeholder="HSR · 560102"
+                className="w-full rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] px-3 py-2 text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#C2410C] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="mb-1 block font-medium text-[#57534E]">Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#09090b] px-2.5 py-2 text-white focus:border-amber-500/60 focus:outline-none"
+                className="w-full rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] px-2.5 py-2 text-[#1C1917] focus:border-[#C2410C] focus:outline-none"
               >
                 <option value="Express Housekeeping">Express Housekeeping</option>
                 <option value="Home Deep-Clean">Home Deep-Clean</option>
@@ -83,11 +122,11 @@ export default function OnboardModal({ isOpen, onClose, onAddProvider }) {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-zinc-400">City</label>
+              <label className="mb-1 block font-medium text-[#57534E]">City</label>
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#09090b] px-2.5 py-2 text-white focus:border-amber-500/60 focus:outline-none"
+                className="w-full rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] px-2.5 py-2 text-[#1C1917] focus:border-[#C2410C] focus:outline-none"
               >
                 {CITIES.filter((c) => c.id !== 'all').map((c) => (
                   <option key={c.id} value={c.id}>
@@ -99,11 +138,11 @@ export default function OnboardModal({ isOpen, onClose, onAddProvider }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-zinc-400">Acquisition Channel</label>
+            <label className="mb-1 block font-medium text-[#57534E]">Acquisition Channel</label>
             <select
               value={channel}
               onChange={(e) => setChannel(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#09090b] px-2.5 py-2 text-white focus:border-amber-500/60 focus:outline-none"
+              className="w-full rounded-xl border border-[#E7E0D5] bg-[#FAF7F2] px-2.5 py-2 text-[#1C1917] focus:border-[#C2410C] focus:outline-none"
             >
               {CHANNEL_UNIT_ECONOMICS.map((c) => (
                 <option key={c.channel} value={c.channel}>
@@ -115,10 +154,10 @@ export default function OnboardModal({ isOpen, onClose, onAddProvider }) {
 
           <button
             type="submit"
-            className="snappy-transition mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-amber-500 py-2.5 text-xs font-semibold text-zinc-950 hover:bg-amber-400"
+            className="snappy-transition mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#C2410C] py-2.5 text-xs font-semibold text-white hover:bg-[#9A3412]"
           >
             <UserPlus className="h-4 w-4" />
-            Add to Applied Queue
+            Create CRM Record & Add to Queue
           </button>
         </form>
       </div>
